@@ -7,7 +7,7 @@ RUN uv sync --locked --no-install-project
 COPY src src
 RUN uv sync --locked --no-editable
 
-FROM python:3.14-slim-bookworm
+FROM python:3.15-slim-bookworm
 RUN useradd --system --uid 10001 --no-create-home app
 COPY --from=build --chown=app /app/.venv /app/.venv
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1
